@@ -21,7 +21,11 @@ that pattern differs from chip to chip.
 | Identification of 30 held-out reads | 30/30 (100%) |
 
 ![Hamming distance histogram](hamming_hist.png)
+*Bit differences between pairs of power-up reads: same-board pairs (blue) differ by about 1.6%, different-board pairs (orange) by about 46%, with no overlap.*
+
+
 ![Board fingerprints](fingerprints.png)
+*Each board's reference fingerprint: the majority value of each of the 8,192 bits across 41 power-ups (white = 1, black = 0).*
 
 ## What I noticed
 All three chips were biased toward 1 (about 62%). For independent bits
@@ -34,6 +38,8 @@ of why the measured 0.462 sits below the ideal 0.5.
 - Measure data remanence with short power-off times
 
 ## Run it
+```
 pip install pyserial numpy matplotlib
-python collect.py <port> <board>
+python collect.py <port> <board>   # e.g. COM5 A
 python analyze.py
+```
